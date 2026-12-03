@@ -1,23 +1,44 @@
 'use client';
-import { Suspense, useEffect, useRef } from 'react';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Euler, Matrix4, Quaternion, Vector3 } from 'three';
+import { Canvas } from '@react-three/fiber';
 // Import your existing components
 import Avatar from '../Avatar';
+import LabModel from '../LabModel';
+import SceneLighting from '../SceneLighting';
 import { Model } from '../EnvironmentModel';
 import TiltedScene from '../TiltScene/TiltedScene';
 import CameraController from '../CameraController/CameraController';
 import { useSettingStore } from '../../app/stores/settingStore';
 import { MusicNoteAnimation } from '../MusicNoteAnimation';
-import * as THREE from 'three';
 
-const ENVIRONMENT_MODEL_GLB = '/models/envModel.glb';
-const AVATAR_MODEL_GLB = '/models/avataModel.glb';
+import { ENVIRONMENT_MODEL_GLB, AVATAR_MODEL_GLB } from '../sceneAssets';
 
 export default function ModelViewer({}) {
   const currentStage = useSettingStore((s) => s.currentStage);
   const isLoadingDone = useSettingStore((s) => s.isLoadingDone);
   const isMobile = useSettingStore((s) => s.isMobile);
   const canvasRef = useRef(null);
+  const [supported, setSupported] = useState(false);
+  const introMatrix = useMemo(() => new Matrix4().compose(
+    isMobile ? new Vector3(1, 4.8, -2) : new Vector3(3, 1, -3),
+    new Quaternion().setFromEuler(isMobile ? new Euler(.2, 4.6, .07) : new Euler(0, 4.6, 0)),
+    new Vector3(1, 1, 1),
+  ), [isMobile]);
+  useEffect(() => {
+    const probe = document.createElement('canvas');
+    try {
+      const context = probe.getContext('webgl2');
+      if (!context) {
+        useSettingStore.getState().enterBasicMode('WebGL unavailable');
+        return;
+      }
+      context.getExtension('WEBGL_lose_context')?.loseContext();
+      setSupported(true);
+    } catch {
+      useSettingStore.getState().enterBasicMode('WebGL unavailable');
+    }
+  }, []);
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -25,7 +46,7 @@ export default function ModelViewer({}) {
     const handleLost = (e) => {
       e.preventDefault();
       console.warn('WebGL context lost');
-      window.location.reload(); // refreshes the page
+      useSettingStore.getState().enterBasicMode('WebGL context lost');
     };
     const handleRestore = () => {
       console.log('WebGL context restored');
@@ -38,8 +59,9 @@ export default function ModelViewer({}) {
       canvas.removeEventListener('webglcontextlost', handleLost);
       canvas.removeEventListener('webglcontextrestored', handleRestore);
     };
-  }, []);
+  }, [supported]);
 
+  if (!supported) return null;
   return (
     <>
       <div className='w-full h-full'>
@@ -83,6 +105,8 @@ export default function ModelViewer({}) {
         >
           <Suspense fallback={null}>
             <Canvas
+              dpr={[1, 1.5]}
+              fallback={<p>3D rendering unavailable. Use the basic version.</p>}
               onTouchStart={(e) => e.preventDefault()}
               ref={canvasRef}
               className={`${
@@ -98,24 +122,25 @@ export default function ModelViewer({}) {
               // onPointerOver={handlePointerOver}
               // onPointerOut={handlePointerOut}
             >
+              <Suspense fallback={null}>
               <TiltedScene>
+                <SceneLighting />
                 <CameraController />
-                <MusicNoteAnimation />
-                <group
-                  position={isMobile ? [1, 4.8, -2] : [3, 1, -3]}
-                  rotation={isMobile ? [0.2, 4.6, 0.07] : [0, 4.6, 0]}
-                >
+                <group visible={currentStage === 0}><MusicNoteAnimation /></group>
+                <group matrix={introMatrix} matrixAutoUpdate={false}>
                   <Model
                     url={ENVIRONMENT_MODEL_GLB}
                     currentStage={currentStage}
                     isLoadingDone={isLoadingDone}
                   />
+                </group>
+                <LabModel isMobile={isMobile} introMatrix={introMatrix}>
                   <Avatar
                     url={AVATAR_MODEL_GLB}
                     currentStage={currentStage}
                     isLoadingDone={isLoadingDone}
                   />
-                </group>
+                </LabModel>
                 {/* <Environment
               files='/textures/brown_photostudio_02_4k.exr'
               background={false}
@@ -138,39 +163,11 @@ export default function ModelViewer({}) {
                   }}
                 /> */}
               </TiltedScene>
+              </Suspense>
             </Canvas>
           </Suspense>
         </div>
       </div>
     </>
   );
-}
-
-// ✅ Tilt the Entire 3D Scene When Moving Mouse Over It
-function CameraViewSaver() {
-  const { camera } = useThree();
-
-  const saveCameraView = () => {
-    camera.updateMatrixWorld(); // Ensure matrices are current
-    const position = camera.position.toArray();
-    const direction = camera.getWorldDirection(new THREE.Vector3()).toArray();
-
-    console.log('Saved view:', { position, direction });
-
-    // You can save to Zustand, localStorage, or send to backend
-    // Example: useCameraStore.setState({ savedCamera: { position, direction } });
-  };
-
-  // Option 1: Trigger it by keypress for testing
-  useEffect(() => {
-    const handleKey = (e) => {
-      if (e.key === 's') {
-        saveCameraView();
-      }
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, []);
-
-  return null;
 }
