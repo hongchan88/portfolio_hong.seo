@@ -24,6 +24,200 @@ export const projectsData: Project[] = [
   //   git: 'https://github.com/hongchan88/becomeID-backend',
   // },
 
+  // Professional experience first, then personal projects.
+  {
+    timelineYear: "Withpoints · Current role",
+    title: "Industrial Digital Twin & 3D Dashboards",
+    imgUrl: [],
+    description: (
+      <div>
+        <h4 className="font-semibold mb-1">
+          Connecting industrial data with interactive web interfaces.
+        </h4>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li>
+            Build <strong>React</strong> and <strong>Three.js</strong> dashboards for automation systems used by <strong>automotive</strong>, <strong>shipbuilding</strong>, and <strong>welding</strong> companies, visualising measurement data, robotic systems, PLCs, and Lidar data.
+          </li>
+          <li>
+            Bring hardware and spatial data into web-based views for monitoring and exploration.
+          </li>
+          <li>
+            Research point-cloud processing workflows using <strong>Python</strong> tools and <strong>WPF (C#/.NET)</strong>.
+          </li>
+        </ul>
+      </div>
+    ),
+    stacks: ["react", "3djs", "python", "wpf"],
+  },
+  {
+    timelineYear: "Atelier · Previous role",
+    title: "Internal Tools & Business Applications",
+    imgUrl: [
+      "/projects/2024-4.webp",
+      "/projects/2024-3.webp",
+      "/projects/2024-1.webp",
+      "/projects/2024-2.webp",
+    ],
+    description: (
+      <div>
+        <h4 className="font-semibold mb-1">
+          Turning operational bottlenecks into practical software.
+        </h4>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li>
+            Developed web applications with <strong>Next.js</strong> and <strong>TypeScript</strong>, backed by <strong>AWS AppSync</strong> and Python business logic on <strong>AWS Lambda</strong>.
+          </li>
+          <li>
+            Built order-management tools with <strong>MySQL</strong> and <strong>Retool</strong>, alongside automated legal PDF generation and QR code labelling, cutting the time the team spent on routine work.
+          </li>
+          <li>
+            Connected user-event data across <strong>Segment</strong>, <strong>Amplitude</strong>, <strong>GA4</strong>, and CRM systems.
+          </li>
+          <li>
+            Investigated and resolved UI and usability issues identified during QA.
+          </li>
+        </ul>
+      </div>
+    ),
+    stacks: ["nextjs", "typescript", "python", "AWS", "mysql", "retool"],
+  },
+  {
+    timelineYear: "Freelance projects",
+    title: "Workflow Automation & API Integrations",
+    imgUrl: [],
+    description: (
+      <div>
+        <h4 className="font-semibold mb-1">
+          Connecting tools and reducing repetitive manual work.
+        </h4>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li>
+            Combined <strong>n8n</strong> and <strong>Supabase</strong> with AI to generate newsletter templates and send recurring issues automatically.
+          </li>
+          <li>
+            Integrated the <strong>Canva API</strong> and automated <strong>eBay</strong> product uploads.
+          </li>
+          <li>
+            Used AI coding tools during development and debugging.
+          </li>
+        </ul>
+      </div>
+    ),
+    stacks: ["n8n", "supabase", "claude code", "codex"],
+  },
+  {
+    title: "Life as a startup dev ",
+    timelineYear: "2022-2025",
+    description: (
+      <div className="mt-6 space-y-6">
+        <div>
+          What the job descriptions above leave out: the front-end craft, the
+          3D work, and the habits I kept up alongside a startup schedule.
+        </div>
+
+        <div>
+          <h4 className="font-semibold mb-1">Front-End Development</h4>
+          <div>
+            Built <strong>responsive, component-based UIs</strong>, managed state, and
+            integrated APIs. Worked closely with the design team in{" "}
+            <strong>Figma</strong>.
+          </div>
+        </div>
+
+        <div>
+          <h4 className="font-semibold mb-1">3D on the Web</h4>
+          <div>
+            Developed a <strong>Three.js</strong> front end to display{" "}
+            <strong>3D models</strong> for interactive visualisations.
+          </div>
+        </div>
+
+        <div>
+          <h4 className="font-semibold mb-1">Personal Side Projects</h4>
+          <div>
+            Steady progress through small wins:
+            <ul className="list-disc list-inside mt-2 space-y-1">
+              <li>
+                Maintained regular <strong>GitHub commits</strong> across side projects
+              </li>
+              <li>
+                Completed a <strong>50-day LeetCode challenge streak</strong>
+              </li>
+              <li>
+                Launched a <strong>Figma plugin</strong> on the Figma Community
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    ),
+    imgUrl: ["/projects/commit-1.webp", "/projects/leetcode-1.webp"],
+    stacks: ["javascript", "typescript", "nextjs", "scss", "3djs", "figma"],
+    git: "https://github.com/hongchan88",
+    leetcode: "https://leetcode.com/hongchan88/",
+  },
+  {
+    timelineYear: "2026",
+    title: "Little Devils Club",
+    imgUrl: [
+      "/projects/2026-littledevils-1.webp",
+      "/projects/2026-littledevils-2.webp",
+    ],
+    live: "https://littledevils.hongseo.dev/",
+    description: (
+      <div>
+        <h4 className="font-semibold mb-1">
+          Real-time Multiplayer Strategy Games in the Browser
+        </h4>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li>
+            Three strategy games, playable solo or online with friends via a 6-digit code, link, or QR. No install.
+          </li>
+          <li>
+            The server decides every move: one <strong>Cloudflare Durable Object</strong> per room validates rules, turns, and shuffles, so no player&apos;s browser can cheat.
+          </li>
+          <li>
+            Each player receives only their own view over <strong>WebSockets</strong>, so an opponent&apos;s hidden cards never reach the other browser.
+          </li>
+          <li>
+            One <strong>TypeScript</strong> rule engine runs in both browser and server. Room state is persisted, so matches survive closed tabs and reconnects.
+          </li>
+          <li>
+            Server-scored daily challenge and monthly rankings stored in <strong>D1</strong>. English and Korean.
+          </li>
+        </ul>
+      </div>
+    ),
+    stacks: ["react", "typescript", "vite", "cloudflare"],
+  },
+  {
+    timelineYear: "2026",
+    title: "e-Visa Photo Converter",
+    imgUrl: ["/projects/2026-evisa-1.webp", "/projects/2026-evisa-2.webp"],
+    live: "https://evisa-photo-converter.hongseo.dev/vn",
+    description: (
+      <div>
+        <h4 className="font-semibold mb-1">
+          Free Fix for Photos That e-Visa Portals Reject
+        </h4>
+        <ul className="list-disc list-inside ml-4 space-y-1">
+          <li>
+            Vietnam&apos;s e-visa portal rejects many phone photos with <strong>&quot;File has script tag&quot;</strong>. Phone JPEGs carry XMP metadata, which is XML text an upload scanner can flag.
+          </li>
+          <li>
+            Rebuilds the photo as a new JPEG, strips EXIF and XMP, then <strong>re-scans the output bytes</strong> for the same strings before download.
+          </li>
+          <li>
+            Fits each portal&apos;s size rules for <strong>Vietnam</strong>, <strong>UK ETA</strong>, <strong>Indonesia</strong>, and <strong>Cambodia</strong>, and converts iPhone <strong>HEIC</strong>.
+          </li>
+          <li>
+            Runs <strong>entirely in the browser</strong>: photos are never uploaded. Plain JavaScript on <strong>Cloudflare Pages</strong>, with <strong>D1</strong> storing upload-result feedback.
+          </li>
+        </ul>
+      </div>
+    ),
+    stacks: ["javascript", "cloudflare"],
+  },
   {
     timelineYear: "2025",
     title: "CoSnap",
@@ -77,25 +271,13 @@ export const projectsData: Project[] = [
     timelineYear: "2025",
     title: "Portfolio",
     imgUrl: ["/projects/2025-2.webp", "/projects/2025-1.webp"],
-    live: "https://portfolio-hong-seo.vercel.app/",
+    live: "https://hongseo.dev/",
     description: (
       <div>
-        <h4 className="font-semibold mb-1">Personal Portfolio Website</h4>
-        <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>Showcases personal projects and technical skills</li>
-          <li>
-            Built with <strong>Next.js</strong>, <strong>TypeScript</strong>,
-            and <strong>Tailwind CSS</strong> for a responsive design
-          </li>
-          <li>
-            Integrated <strong>3D animation</strong> using{" "}
-            <strong>Blender</strong>, <strong>Three.js</strong>, and{" "}
-            <strong>GSAP</strong> for impressive visual effects
-          </li>
-          <li>
-            Focused on delivering an engaging and interactive user experience
-          </li>
-        </ul>
+        <h4 className="font-semibold mb-1">Interactive Developer Portfolio</h4>
+        <p>
+          A personal portfolio built with <strong>Next.js</strong>, <strong>TypeScript</strong>, and <strong>Tailwind CSS</strong>, featuring 3D visuals and animation with <strong>Blender</strong>, <strong>Three.js</strong>, and <strong>GSAP</strong>.
+        </p>
       </div>
     ),
     stacks: ["typescript", "nextjs", "tailwind", "blender", "3djs", "GSAP"],
@@ -104,160 +286,30 @@ export const projectsData: Project[] = [
     timelineYear: "2025",
     title: "Craftify",
     imgUrl: ["/projects/craftify-1.webp", "/projects/craftify-2.webp"],
-    live: "https://pdf-creator-tool-kit.vercel.app/",
+    live: "https://craftify.hongseo.dev/",
     description: (
       <div>
-        <h4 className="font-semibold mb-1">
-          Customizable PDF Workflow Platform
-        </h4>
-        <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>
-            Streamlines PDF customization and export for business documents
-          </li>
-          <li>
-            Supports custom inputs including company names, contract durations,
-            and AU/US document toggles
-          </li>
-          <li>
-            Enables fast, client-specific personalization of reusable templates
-          </li>
-          <li>Delivers instant export of professional, ready-to-use PDFs</li>
-        </ul>
+        <h4 className="font-semibold mb-1">Customisable PDF Workflow Platform</h4>
+        <p>
+          A tool for turning reusable business-document templates into personalised PDFs. Supports custom inputs such as company names, contract durations, and AU/US document options, with instant PDF export.
+        </p>
       </div>
     ),
     stacks: ["typescript", "nextjs", "tailwind"],
     git: "https://github.com/hongchan88/pdf-creator-tool-kit",
   },
   {
-    title: "Life as a startup dev ",
-    timelineYear: "2022-current",
-    description: (
-      <div className="mt-6 space-y-6">
-        <div>
-          During my time at a startup, I tackled a range of challenges—from
-          building new features to debugging and quickly picking up new
-          technologies.
-        </div>
-
-        <div>
-          <h4 className="font-semibold mb-1">Front-End Development</h4>
-          <div>
-            Built <strong>responsive, component-based UIs</strong>, managed
-            state, and integrated APIs to deliver smooth user experiences.
-            Collaborated closely with the design team using{" "}
-            <strong>Figma</strong>.
-          </div>
-        </div>
-
-        <div>
-          <h4 className="font-semibold mb-1">Internal Toolkit</h4>
-          <div>
-            Contributed to building internal tools that streamlined operations,
-            including:
-            <ul className="list-disc list-inside mt-2 space-y-1">
-              <li>
-                <strong>QR code</strong> label image generation for label
-                printers
-              </li>
-              <li>
-                Customizable legal documents and proposal templates with{" "}
-                <strong>PDF export</strong>
-              </li>
-              <li>
-                Quality check report generation as <strong>PDF</strong>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div>
-          <h4 className="font-semibold mb-1">Retool, Three.js & Analytics</h4>
-          <div>
-            I worked across multiple internal and growth-focused initiatives:
-            <ul className="list-disc list-inside mt-2 space-y-1">
-              <li>
-                Built internal tools using <strong>Retool</strong> to streamline
-                operations and reduce manual work
-              </li>
-              <li>
-                Developed the frontend using <strong>Three.js</strong> to
-                display <strong>3D models</strong> for interactive
-                visualizations
-              </li>
-              <li>
-                Collaborated with the growth team to implement{" "}
-                <strong>Segment.io</strong>, integrating it with{" "}
-                <strong>Amplitude</strong>, <strong>GTM</strong>, and{" "}
-                <strong>CRM platforms</strong>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div>
-          <h4 className="font-semibold mb-1">Personal Side Projects</h4>
-          <div>
-            Even with a packed schedule, I focused on steady progress through
-            small, meaningful wins:
-            <ul className="list-disc list-inside mt-2 space-y-1">
-              <li>
-                Maintained regular <strong>GitHub commits</strong> across
-                various projects
-              </li>
-              <li>
-                Completed a <strong>50-day LeetCode challenge streak</strong>
-              </li>
-              <li>
-                Launched a <strong>Figma plugin</strong> as a personal side
-                project
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    ),
-    imgUrl: [
-      "/projects/2024-4.webp",
-      "/projects/2024-3.webp",
-      "/projects/2024-1.webp",
-      "/projects/2024-2.webp",
-      "/projects/commit-1.webp",
-      "/projects/leetcode-1.webp",
-    ],
-    stacks: [
-      "javascript",
-      "nextjs",
-      "typescript",
-      "scss",
-      "retool",
-      "segment.io",
-      "3djs",
-      "python",
-      "GSAP",
-      "AWS",
-    ],
-    git: "https://github.com/hongchan88",
-    leetcode: "https://leetcode.com/hongchan88/",
-  },
-  {
     title: "Figma Plugin",
     timelineYear: "2024",
     imgUrl: ["/projects/plugin-1.webp"],
     description: (
-      <div className="mt-6">
-        <h4 className="font-semibold mb-1">Figma Plugin</h4>
-        <div>
-          <ul className="list-disc list-inside mt-2 space-y-1">
-            <li>
-              <strong>Built a bulk text-swap feature</strong> to streamline
-              repetitive edits across designs
-            </li>
-            <li>
-              <strong>Successfully launched the plugin on Figma</strong>,
-              marking a key milestone for the project
-            </li>
-          </ul>
-        </div>
+      <div>
+        <h4 className="font-semibold mb-1">
+          Bulk Text Swap for Figma
+        </h4>
+        <p>
+          A plugin that replaces text across many layers at once, cutting repetitive edits in large design files. Published on the <strong>Figma Community</strong>.
+        </p>
       </div>
     ),
     stacks: ["typescript", "scss"],
@@ -272,26 +324,11 @@ export const projectsData: Project[] = [
     description: (
       <div>
         <h4 className="font-semibold mb-1">
-          Image Resizing Tool for Visa Applications
+          Photo Resizing for Visa Applications
         </h4>
-        <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>
-            Built a full-stack image resizing tool tailored for visa photo
-            requirements
-          </li>
-          <li>
-            Developed using <strong>Next.js</strong> and{" "}
-            <strong>Tailwind CSS</strong> for responsive and fast performance
-          </li>
-          <li>
-            Integrated <strong>SendGrid API</strong> to automatically email
-            processed images to users
-          </li>
-          <li>
-            Focused on a user-friendly interface with clear guidance for photo
-            specifications
-          </li>
-        </ul>
+        <p>
+          Resizes photos to meet visa upload requirements and emails the result through <strong>SendGrid</strong>. Built with <strong>Next.js</strong> and <strong>Tailwind CSS</strong>.
+        </p>
       </div>
     ),
     stacks: ["nextjs", "tailwind", "sendgrid", "supabase"],
@@ -305,24 +342,12 @@ export const projectsData: Project[] = [
 
     description: (
       <div>
-        <h4 className="font-semibold mb-1">Star Wars Movie Search Platform</h4>
-        <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>
-            Built an interactive movie search platform using{" "}
-            <strong>Next.js</strong> and the <strong>Star Wars API</strong>
-          </li>
-          <li>
-            Implemented <strong>Static Site Generation (SSG)</strong> to
-            optimize performance and improve SEO
-          </li>
-          <li>
-            Integrated <strong>Framer Motion</strong> for smooth and engaging UI
-            animations
-          </li>
-          <li>
-            Focused on clean UX and fast browsing for static data use cases
-          </li>
-        </ul>
+        <h4 className="font-semibold mb-1">
+          Star Wars Film Browser
+        </h4>
+        <p>
+          A film search site built on the <strong>Star Wars API</strong> with <strong>Next.js</strong> static generation and <strong>Framer Motion</strong> animation.
+        </p>
       </div>
     ),
     stacks: ["nextjs", "scss", "motionframer", "vercel"],
@@ -337,21 +362,12 @@ export const projectsData: Project[] = [
 
     description: (
       <div>
-        <h4 className="font-semibold mb-1">Contactless E-commerce Platform</h4>
-        <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>
-            Designed and developed an e-commerce platform inspired by the rise
-            of contactless shopping
-          </li>
-          <li>
-            Built using <strong>React</strong>, <strong>Tailwind CSS</strong>,
-            and <strong>Firebase</strong>
-          </li>
-          <li>Focused on delivering a smooth and secure user experience</li>
-          <li>
-            Adapted to shifting consumer behavior during the COVID-19 pandemic
-          </li>
-        </ul>
+        <h4 className="font-semibold mb-1">
+          Contactless Ordering Store
+        </h4>
+        <p>
+          An e-commerce prototype for contactless pick-up, built during COVID-19 with <strong>React</strong>, <strong>Tailwind CSS</strong>, and <strong>Firebase</strong>.
+        </p>
       </div>
     ),
     stacks: ["javascript", "react", "firebase", "tailwind", "netlify"],
@@ -367,18 +383,11 @@ export const projectsData: Project[] = [
     description: (
       <div>
         <h4 className="font-semibold mb-1">
-          Netflix-style Movie Search Engine
+          Movie Search Engine
         </h4>
-        <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>Final project for my Web Development Diploma</li>
-          <li>
-            Built using <strong>Next.js</strong> and <strong>Supabase</strong>
-          </li>
-          <li>Implemented search by title, year, country, and director</li>
-          <li>
-            Focused on a seamless, responsive, and user-friendly experience
-          </li>
-        </ul>
+        <p>
+          Final project for my Web Development Diploma. Searches films by title, year, country, and director, built with <strong>Next.js</strong> and <strong>Supabase</strong>.
+        </p>
       </div>
     ),
 
@@ -395,24 +404,11 @@ export const projectsData: Project[] = [
     description: (
       <div>
         <h4 className="font-semibold mb-1">
-          RESTful API with Node.js & Express
+          REST API with Node.js and Express
         </h4>
-        <ul className="list-disc list-inside ml-4 space-y-1">
-          <li>
-            Built a RESTful API using <strong>Node.js</strong> and{" "}
-            <strong>Express</strong>
-          </li>
-          <li>
-            Followed <strong>MVC architecture</strong> to ensure clean and
-            scalable code structure
-          </li>
-          <li>
-            Integrated <strong>Jest</strong> for unit testing
-          </li>
-          <li>
-            Used <strong>Postman</strong> for endpoint validation and debugging
-          </li>
-        </ul>
+        <p>
+          A small REST API structured with <strong>MVC</strong>, unit-tested with <strong>Jest</strong> and checked with <strong>Postman</strong>.
+        </p>
       </div>
     ),
     stacks: ["nodejs", "expressjs", "jest", "postman"],
@@ -554,6 +550,26 @@ export const stackImages = {
   figma: {
     url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
     desc: "Figma",
+  },
+  cloudflare: {
+    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg",
+    desc: "Cloudflare",
+  },
+  vite: {
+    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg",
+    desc: "Vite",
+  },
+  mysql: {
+    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg",
+    desc: "MySQL",
+  },
+  wpf: {
+    url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
+    desc: "WPF (C#/.NET)",
+  },
+  n8n: {
+    url: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/n8n.svg",
+    desc: "n8n",
   },
   reactrouter: {
     url: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/reactrouter/reactrouter-original.svg",

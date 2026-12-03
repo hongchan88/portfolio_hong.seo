@@ -1,17 +1,17 @@
 const sections = [
   {
     title: '① Full-Stack & 3D',
-    text: 'Full-stack developer with 5+ years of experience building web applications, interactive 3D dashboards, and practical business tools with React, Next.js, TypeScript, and Python.',
+    text: 'Full-stack developer with 5+ years of experience. I build web applications, business tools, and interactive 3D dashboards using React, Next.js, TypeScript, and Python.',
     top: '51.6%',
   },
   {
     title: '② AI & Automation',
-    text: 'I use AI coding tools and n8n to streamline development and automate workflows, with hands-on experience in newsletter automation and API integrations.',
+    text: 'I use Claude Code, Codex, and n8n to support development and automate repetitive work. My projects include newsletter workflows, API integrations, and internal operations tools.',
     top: '67.4%',
   },
   {
     title: '③ What Drives Me',
-    text: 'I enjoy exploring new technologies and turning ideas into useful software. My focus is on combining AI with web applications to reduce repetitive work.',
+    text: 'I enjoy understanding how people work and building software that makes their day easier. I’m exploring how AI-powered features can help teams spend less time on repetitive tasks.',
     top: '82.8%',
   },
 ];

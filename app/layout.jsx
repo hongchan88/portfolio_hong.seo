@@ -14,7 +14,7 @@ const rubik = Rubik({
   display: 'swap',
 });
 export const metadata = {
-  metadataBase: new URL('https://portfolio-hong-seo.vercel.app'),
+  metadataBase: new URL('https://hongseo.dev'),
   title: { default: 'Hong Seo | Developer Portfolio', template: '%s | Hong Seo' },
   description: 'Hong Seo’s developer portfolio: web projects, skills, and interactive 3D work.',
   alternates: { canonical: '/' },

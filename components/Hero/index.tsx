@@ -350,9 +350,15 @@ const Hero: FC<HeroProps> = ({}) => {
           >
             <div className='flex flex-col gap-5'>
               <h1 className='font-rubik font-bold md:text-5xl md:leading-normal text-2xl leading-relaxed'>
-                Hey,
-                <br /> My name is Hong.
+                Hey, I’m Hong.
               </h1>
+              <p className='font-rubik font-bold md:text-xl text-sm'>
+                Full-Stack Developer · Automation · Interactive 3D
+              </p>
+              <p className='md:text-lg text-sm md:max-w-md max-w-[75%]'>
+                I build useful software that connects systems, simplifies
+                workflows, and brings complex data to life.
+              </p>
             </div>
           </div>
         </div>

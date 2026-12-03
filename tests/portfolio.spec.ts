@@ -92,7 +92,7 @@ test('metadata and contact work without scene', async ({ page }) => {
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
-    'https://portfolio-hong-seo.vercel.app/contact'
+    'https://hongseo.dev/contact'
   );
   await expect(
     page.getByRole('link', { name: 'Home', exact: true })

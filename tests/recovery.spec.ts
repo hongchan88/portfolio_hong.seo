@@ -42,7 +42,7 @@ async function ready(page: Page) {
 }
 
 const hero = (page: Page) => page.locator('section.relative.overflow-hidden > div').first();
-const intro = (page: Page) => page.getByRole('heading', { name: /My name is Hong/ }).locator('../..');
+const intro = (page: Page) => page.getByRole('heading', { name: /I’m Hong/ }).locator('../..');
 const biography = (page: Page) => page.locator('[data-about-content]').locator('..');
 async function position(locator: Locator, property: 'left' | 'right' | 'y') {
   return locator.evaluate((el, prop) => prop === 'y'

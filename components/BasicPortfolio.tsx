@@ -48,6 +48,13 @@ export default function BasicPortfolio({
           <h1 ref={heading} tabIndex={-1} className='text-5xl font-bold'>
             Hong Seo
           </h1>
+          <p className='text-xl font-bold'>
+            Full-Stack Developer · Automation · Interactive 3D
+          </p>
+          <p className='text-lg max-w-2xl'>
+            I build useful software that connects systems, simplifies
+            workflows, and brings complex data to life.
+          </p>
           {sceneError && (
             <p role='status'>
               The 3D scene is unavailable. You can explore the full portfolio

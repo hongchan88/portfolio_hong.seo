@@ -26,9 +26,12 @@ export default function Contact() {
           <div className='md:ml-4'>
             <header className=''>
               <h2 className='text-gray-50 font-semibold text-2xl'>
-                Get in touch, let's talk.
+                Let’s build something useful.
               </h2>
-              <p className='font-light text-base text-gray-200 mt-2'></p>
+              <p className='font-light text-base text-gray-200 mt-2'>
+                Interested in web applications, workflow automation, or
+                interactive 3D? I’d love to hear what you’re working on.
+              </p>
             </header>
             <div className='icons-container inline-flex flex-col my-20'>
               <div className='flex flex-row items-center space-x-6 rounded-md border border-[#02044A] hover:border hover:border-blue-500 p-4'>
